@@ -1,3 +1,17 @@
-﻿import { defineConfig } from 'vite';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-export default defineConfig({plugins:[react()],root:'client',server:{proxy:{'/api':'http://localhost:3000'}},build:{outDir:'../dist',emptyOutDir:true}});
+
+const projectRoot = path.dirname(fileURLToPath(import.meta.url));
+
+export default defineConfig({
+  plugins: [react()],
+  root: path.resolve(projectRoot, 'client'),
+  css: { postcss: { plugins: [] } },
+  server: { proxy: { '/api': 'http://localhost:3000' } },
+  build: {
+    outDir: path.resolve(projectRoot, 'dist'),
+    emptyOutDir: true,
+  },
+});

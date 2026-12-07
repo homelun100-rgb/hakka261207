@@ -22,7 +22,7 @@ if (dialect === 'postgres') {
 
 function compile(sql) {
   let index = 0;
-  return sql.replace(/\?/g, () => `${++index}`);
+  return sql.replace(/\?/g, () => '$' + (++index));
 }
 
 export async function exec(sql) {
